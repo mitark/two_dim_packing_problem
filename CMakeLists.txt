@@ -3,7 +3,7 @@ project(PackingProblem)
 add_executable(run_sim.exe)
 target_sources(run_sim.exe
   PRIVATE
-    main.cpp
+    src/main.cpp
 )
 
 add_library(ProjectLibrary)
@@ -14,9 +14,9 @@ target_sources(ProjectLibrary
   PUBLIC
     FILE_SET HEADERS
     BASE_DIRS
-      include
+      src
     FILES
-      include/Rectangles.hh
+      src/Rectangles.h
   )
 
 target_link_libraries(run_sim.exe

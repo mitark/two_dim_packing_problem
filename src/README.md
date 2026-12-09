@@ -32,7 +32,3 @@ make
 
 Running `make` automatically recognizes which files and lines have changed since previous compile, and therefore it is much more efficient than `g++` for instance.
 
-`make` generates the executable defined in the file `CMakeLists.txt`. Run that with: 
-```bash
-./run_sim.exe
-```

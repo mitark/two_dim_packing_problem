@@ -1,6 +1,6 @@
 #include <iostream>
 #include <random>
-#include "include/Rectangles.hh"
+#include "Rectangles.h"
 
 int main() {
     

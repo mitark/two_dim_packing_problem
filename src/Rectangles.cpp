@@ -1,4 +1,4 @@
-#include "../include/Rectangles.hh"
+#include "Rectangles.h"
 
 
 // Define the constructor, Rectangle has attributes position and area
