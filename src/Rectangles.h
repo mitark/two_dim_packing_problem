@@ -5,7 +5,7 @@
 
 class Rectangle {  //To-do: ei attribuutteja implementation filessa
     public:
-        Rectangle(double x, double y, double z, double width, double length);
+        Rectangle(double x, double y, double width, double length);
         std::vector<double> position;
         double area;
         ~Rectangle();
