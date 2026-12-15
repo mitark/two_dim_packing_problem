@@ -17,4 +17,6 @@ bool rectangles_overlap(Rectangle rec1, Rectangle rec2);
 
 Rectangle rotate(Rectangle rec);
 
+Rectangle move(Rectangle rec);
+
 #endif

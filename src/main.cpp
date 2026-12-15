@@ -21,11 +21,15 @@ int main() {
     std::cout << "Do the rectangles rec1 and rec2 overlap: " << rectangles_overlap(rec1, rec2) << std::endl;
     std::cout << "Do the rectangles rec1 and rec4 overlap: " << rectangles_overlap(rec1, rec4) << std::endl;
 
-    // testing rotation
+    // testing rotation, rec5 is the rectangle created when rotating rec4
     Rectangle rec5 = rotate(rec4);
 
     std::cout << "\nRectangle 4:\n"; rec4.show();
     std::cout << "\nRectangle 5, i.e. rotated rectangle 4:\n"; rec5.show();
+
+    // moving rec5, rec6 is the rectangle created when movin rec5
+    Rectangle rec6 = move(rec5);
+    std::cout << "\nRectangle 6, i.e. moved rectangle 5:\n"; rec6.show();
 
     return 0;
 }

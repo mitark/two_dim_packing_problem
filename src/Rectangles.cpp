@@ -1,5 +1,6 @@
 #include "Rectangles.h"
 #include <iostream>
+#include <random>
 
 // The constructor to set values, Rectangle has attributes x1, y1, x2, y2 and area
 Rectangle::Rectangle(double x, double y, double width, double height){
@@ -79,3 +80,16 @@ Rectangle rotate(Rectangle rec){
     return Rectangle(new_x1, new_y1, rec.height, rec.width);
 }
 
+// Function to move a rectangle into a random direction
+Rectangle move(Rectangle rec){
+    // Both deltax and deltay are give a random value in range [-1,1)
+
+    std::random_device rd;  // a seed source for the random number engine
+    std::mt19937 gen(rd()); // mersenne_twister_engine seeded with rd()
+    std::uniform_real_distribution<> dis(-1.0, 1.0);
+
+    double deltax = dis(gen);
+    double deltay = dis(gen);
+
+    return Rectangle(rec.x1 + deltax, rec.y1 + deltay, rec.width, rec.height);
+}
