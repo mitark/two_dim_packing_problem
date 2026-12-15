@@ -19,4 +19,6 @@ Rectangle rotate(Rectangle rec);
 
 Rectangle move(Rectangle rec);
 
+std::pair<Rectangle, Rectangle> swap(Rectangle rec1, Rectangle rec2);
+
 #endif

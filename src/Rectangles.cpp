@@ -86,10 +86,28 @@ Rectangle move(Rectangle rec){
 
     std::random_device rd;  // a seed source for the random number engine
     std::mt19937 gen(rd()); // mersenne_twister_engine seeded with rd()
-    std::uniform_real_distribution<> dis(-1.0, 1.0);
+    std::uniform_real_distribution<> dis(-1.0, 1.0); 
 
     double deltax = dis(gen);
     double deltay = dis(gen);
 
     return Rectangle(rec.x1 + deltax, rec.y1 + deltay, rec.width, rec.height);
+}
+
+// Function to swap the positions of two rectangles
+std::pair<Rectangle,Rectangle> swap(Rectangle r1, Rectangle r2){
+    double r1_x_middle = (r1.x1 + r1.x2)/2.0;
+    double r2_x_middle = (r2.x1 + r2.x2)/2.0;
+    double r1_y_middle = (r1.y1 + r1.y2)/2.0;
+    double r2_y_middle = (r2.y1 + r2.y2)/2.0;
+
+    double new_r1_x1 = r2_x_middle - r1.width/2.0;
+    double new_r1_y1 = r2_y_middle - r1.height/2.0;
+    double new_r2_x1 = r1_x_middle - r2.width/2.0;
+    double new_r2_y1 = r1_y_middle - r2.height/2.0;
+
+    Rectangle new_r1 = Rectangle(new_r1_x1, new_r1_y1, r1.width, r1.height);
+    Rectangle new_r2 = Rectangle(new_r2_x1, new_r2_y1, r2.width, r2.height);
+
+    return std::pair{new_r1, new_r2};
 }

@@ -7,9 +7,9 @@ int main() {
     std::cout << "Hello World\n";
 
     // Making a few rectangles
-    Rectangle rec1 = Rectangle(1.0, 1.0, 2.0, 2.0);
+    Rectangle rec1 = Rectangle(1.0, 1.0, 2.0, 1.0);
     Rectangle rec2 = Rectangle(-2.0, 4.0, 2.0, 1.0);
-    Rectangle rec3 = Rectangle(3.0, 0.0, 2.0, 2.0);
+    Rectangle rec3 = Rectangle(4.0, 0.0, 1.0, 2.0);
     Rectangle rec4 = Rectangle(1.0, 2.0, 2.0, 1.0); // this overlaps with rec1
 
     std::cout << "Rectangle 1:\n";
@@ -28,8 +28,19 @@ int main() {
     std::cout << "\nRectangle 5, i.e. rotated rectangle 4:\n"; rec5.show();
 
     // moving rec5, rec6 is the rectangle created when movin rec5
-    Rectangle rec6 = move(rec5);
-    std::cout << "\nRectangle 6, i.e. moved rectangle 5:\n"; rec6.show();
+    Rectangle rec6 = move(rec4);
+    std::cout << "\nRectangle 6, i.e. moved rectangle 4:\n"; rec6.show();
+
+    // swapping the places of rec1 and rec3; rec7 and rec8 are rec1 and rec4 in their swapped places
+    auto rectangles = swap(rec1, rec3);
+    auto[rec7, rec8] = rectangles; // unpacking the pair
+
+    std::cout << "\nRectangle 1 before swapping:\n"; rec1.show();
+    std::cout << "\nRectangle 3 before swapping:\n"; rec3.show();
+
+    std::cout << "\nRectangle 1 after swapping:\n"; rec7.show();
+    std::cout << "\nRectangle 3 after swapping:\n"; rec8.show();
+
 
     return 0;
 }
