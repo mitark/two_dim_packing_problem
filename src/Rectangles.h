@@ -5,12 +5,16 @@
 
 class Rectangle {
     public:
-        double x1, y1, x2, y2, area;
-        Rectangle(double x, double y, double width, double lenght);
+        double x1, y1, x2, y2, width, height, area;
+        Rectangle(double x, double y, double width, double height);
+
+        void show();
 };
 
 double footprint(std::vector<Rectangle> rectangles);
 
 bool rectangles_overlap(Rectangle rec1, Rectangle rec2);
+
+Rectangle rotate(Rectangle rec);
 
 #endif

@@ -1,12 +1,21 @@
 #include "Rectangles.h"
+#include <iostream>
 
-// Define the constructor, Rectangle has attributes x1, y1, x2, y2 and area
-Rectangle::Rectangle(double x, double y, double width, double length){
+// The constructor to set values, Rectangle has attributes x1, y1, x2, y2 and area
+Rectangle::Rectangle(double x, double y, double width, double height){
     x1 = x;
     y1 = y;
     x2 = x + width;
-    y2 = y + length;
-    area = width * length;
+    y2 = y + height;
+    this->width = width;
+    this->height = height;
+    area = width * height;
+}
+
+// A function to show the rectangle
+void Rectangle::show(){
+    std::cout << "min x: " << x1 << ", max x: " << x2 << ", min y: "<< y1 << ", max y: " << y2 << std::endl;
+    std::cout << "width: " << width << ", height: " << height << " and area: " << area << std::endl;
 }
 
 // Defining function calculating the footprint of the rectangles
@@ -37,22 +46,36 @@ double footprint(std::vector<Rectangle> rectangles){
             max_y = rec.y2;    
         }
     }
-
-    return (max_x-min_x)*(max_y - min_y);
+    return (max_x - min_x)*(max_y - min_y);
 }
 
 // Define function to check whether two rectangles overlap
 bool rectangles_overlap(Rectangle rec1, Rectangle rec2){
-    bool x_overlap, y_overlap;
+    bool x_overlap = false, y_overlap = false;
 
-    if ((rec2.x1 > rec1.x1 && rec2.x1 < rec1.x2) || (rec2.x2 > rec1.x1 && rec2.x2 < rec1.x2)){
+    // x coordinates overlap
+    if ((rec2.x1 >= rec1.x1 && rec2.x1 <= rec1.x2) || (rec2.x2 >= rec1.x1 && rec2.x2 <= rec1.x2)){
         x_overlap = true;
     }
 
     // y coordinates overlap
-    if ((rec2.y1 > rec1.y1 && rec2.y1 < rec1.y2) || (rec2.y2 > rec1.y1 && rec2.y2 < rec1.y2)){
+    if ((rec2.y1 >= rec1.y1 && rec2.y1 <= rec1.y2) || (rec2.y2 >= rec1.y1 && rec2.y2 <= rec1.y2)){
         y_overlap = true;
     }
 
     return x_overlap && y_overlap;
 }
+
+// Function to rotate a rectangle +- 90 deg by the middle; returns the rotated rectangle
+Rectangle rotate(Rectangle rec){
+    // Calculating the coordinates of the middle point of the rectangle and width and height
+    double x_middle = (rec.x1 + rec.x2)/2.0;
+    double y_middle = (rec.y1 + rec.y2)/2.0;
+
+    // new coordinates of the first corner
+    double new_x1 = x_middle - rec.height/2.0;
+    double new_y1 = y_middle - rec.width/2.0;
+
+    return Rectangle(new_x1, new_y1, rec.height, rec.width);
+}
+
