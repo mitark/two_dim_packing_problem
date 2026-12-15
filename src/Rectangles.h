@@ -3,12 +3,12 @@
 
 #include <vector>
 
-class Rectangle {  //To-do: ei attribuutteja implementation filessa
+class Rectangle {
     public:
-        Rectangle(double x, double y, double width, double length);
-        std::vector<double> position;
-        double area;
-        ~Rectangle();
+        double x1, y1, x2, y2, area;
+        Rectangle(double x, double y, double width, double lenght);
 };
+
+double footprint(std::vector<Rectangle> rectangles);
 
 #endif
