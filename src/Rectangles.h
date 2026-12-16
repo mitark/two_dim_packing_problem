@@ -14,7 +14,9 @@ class Rectangle {
 
 double footprint(std::vector<Rectangle> rectangles);
 
-bool rectangles_overlap(Rectangle rec1, Rectangle rec2);
+bool two_rectangles_overlap(Rectangle rec1, Rectangle rec2);
+
+bool rect_vec_has_overlap(std::vector<Rectangle> rectangles);
 
 Rectangle rotate(Rectangle rec);
 

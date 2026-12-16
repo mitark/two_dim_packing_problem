@@ -56,7 +56,7 @@ double footprint(std::vector<Rectangle> rectangles){
     }
     return (max_x - min_x)*(max_y - min_y);
 }
-bool rectangles_overlap(Rectangle rec1, Rectangle rec2){
+bool two_rectangles_overlap(Rectangle rec1, Rectangle rec2){
     bool x_overlap = false, y_overlap = false;
 
     // x coordinates overlap
@@ -71,7 +71,14 @@ bool rectangles_overlap(Rectangle rec1, Rectangle rec2){
 
     return x_overlap && y_overlap;
 }
-
+/*
+bool rect_vec_has_overlap(std::vector<Rectangle> rectangles, Rectangle compare_rect) {
+    for (Rectangle item : rects) {
+                if (item == compare_rect) continue;
+                if (two_rectangles_overlap(item, compare_rect)) overlaps_with_others = true;
+            }
+}
+*/
 // Function to rotate a rectangle +- 90 deg by the middle; returns the rotated rectangle
 Rectangle rotate(Rectangle rec){
     // Calculating the coordinates of the middle point of the rectangle and width and height
