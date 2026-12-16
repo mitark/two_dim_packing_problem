@@ -19,6 +19,13 @@ void Rectangle::show(){
     std::cout << "width: " << width << ", height: " << height << " and area: " << area << std::endl;
 }
 
+bool Rectangle::operator==(Rectangle compare_rect) {
+    if (x1 == compare_rect.x1 && y1 == compare_rect.y1 && width == compare_rect.width && height == compare_rect.height) {
+        return true;
+    }
+    return false;
+}
+
 // Defining function calculating the footprint of the rectangles
 double footprint(std::vector<Rectangle> rectangles){
     // If the list is empty, the returned area is 0
@@ -49,18 +56,16 @@ double footprint(std::vector<Rectangle> rectangles){
     }
     return (max_x - min_x)*(max_y - min_y);
 }
-
-// Define function to check whether two rectangles overlap
 bool rectangles_overlap(Rectangle rec1, Rectangle rec2){
     bool x_overlap = false, y_overlap = false;
 
     // x coordinates overlap
-    if ((rec2.x1 >= rec1.x1 && rec2.x1 <= rec1.x2) || (rec2.x2 >= rec1.x1 && rec2.x2 <= rec1.x2)){
+    if (rec2.x1 <= rec1.x2 && rec1.x1 <= rec2.x2) {
         x_overlap = true;
     }
 
     // y coordinates overlap
-    if ((rec2.y1 >= rec1.y1 && rec2.y1 <= rec1.y2) || (rec2.y2 >= rec1.y1 && rec2.y2 <= rec1.y2)){
+    if (rec2.y1 <= rec1.y2 && rec1.x1 <= rec2.y2){
         y_overlap = true;
     }
 
@@ -82,7 +87,7 @@ Rectangle rotate(Rectangle rec){
 
 // Function to move a rectangle into a random direction
 Rectangle move(Rectangle rec){
-    // Both deltax and deltay are give a random value in range [-1,1)
+    // Both deltax and deltay are given a random value in range [-1,1)
 
     std::random_device rd;  // a seed source for the random number engine
     std::mt19937 gen(rd()); // mersenne_twister_engine seeded with rd()

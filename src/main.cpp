@@ -14,7 +14,7 @@ int main() {
     double rect_max_size = 2.;
 
     std::uniform_real_distribution<double> dist_size(0., rect_max_size);
-    std::uniform_real_distribution<double> dist_pos(0., rect_max_size * rect_vec_length - 1);
+    std::uniform_real_distribution<double> dist_pos(0., rect_max_size * (rect_vec_length - 1));
 
     std::uniform_int_distribution<int> choose_operation_dist(1, 3);
     std::uniform_int_distribution<int> choose_rect_dist(0, rect_vec_length - 1); // Get random index in the range of rects vector
@@ -54,41 +54,61 @@ int main() {
 
         if (operation_num == 1) {
             operation = "move";
-            auto new_rect = move(rects[rect_num]);
-            // to-do: check that no overlaps
-            /*if (!includes_overlap(rects)) */
             std::cout << "Moving rectangle" << rect_num << " position (" << rects[rect_num].x1 << ", " << rects[rect_num].y1 << ")\n"; 
             
-            rects[rect_num] = new_rect;
+            auto new_rect = move(rects[rect_num]);
+
+            bool overlaps_with_others = false;
+
+            for (Rectangle item : rects) {
+                if (item == rects[rect_num]) continue;
+                if (rectangles_overlap(item, new_rect)) overlaps_with_others = true;
+            }
+
+            if (!overlaps_with_others) rects[rect_num] = new_rect;
 
             std::cout << "After moving the pos is (" << rects[rect_num].x1 << ", " << rects[rect_num].y1 << ")\n";
         } else if (operation_num == 2) {
             operation = "rotate";
-            auto new_rect = rotate(rects[rect_num]);
-            // to-do: check that no overlaps
-            /*if (!includes_overlap(rects)) */
-
             std::cout << "Rotating rectangle" << rect_num << " position (" << rects[rect_num].x1 << ", " << rects[rect_num].y1 << ")\n"; 
 
-            rects[rect_num] = new_rect;
+            auto new_rect = rotate(rects[rect_num]);
+
+            bool overlaps_with_others = false;
+
+            for (Rectangle item : rects) {
+                if (item == rects[rect_num]) continue;
+                if (rectangles_overlap(item, new_rect)) overlaps_with_others = true;
+            }
+
+            if (!overlaps_with_others) rects[rect_num] = new_rect;
 
             std::cout << "After rotating the pos is (" << rects[rect_num].x1 << ", " << rects[rect_num].y1 << ")\n";
         } else {
             operation = "swap";
-            // Decide which rect to swap with
+            
+            // Decide which rect to swap with but do not accept with itself
             int swap_num = rect_num;
             while (swap_num == rect_num) swap_num = choose_rect_dist(generator);
+            std::cout << "Swapping (" << rects[rect_num].x1 << ", " << rects[rect_num].y1 << ")\n";
+            std::cout << "with rect (" << rects[swap_num].x1 << ", " << rects[swap_num].y1 << ")\n";
             
             auto new_rects = swap(rects[rect_num], rects[swap_num]);
 
-            // to-do: check that no overlaps
-            /*if (!includes_overlap(rects)) */
+            auto candidate1 = std::get<0>(new_rects);
+            auto candidate2 = std::get<1> (new_rects);
 
-            std::cout << "Swapping (" << rects[rect_num].x1 << ", " << rects[rect_num].y1 << ")\n";
-            std::cout << "with rect (" << rects[swap_num].x1 << ", " << rects[swap_num].y1 << ")\n";
+            bool overlaps_with_others = false;
 
-            rects[rect_num] = std::get<0>(new_rects);
-            rects[swap_num] = std::get<1>(new_rects);
+            for (Rectangle item : rects) {
+                if (item == rects[rect_num] || item == rects[swap_num]) continue;
+                if (rectangles_overlap(item, candidate1) || rectangles_overlap(item, candidate2)) overlaps_with_others = true;
+            }
+
+            if (!overlaps_with_others) {
+                rects[rect_num] = std::get<0>(new_rects);
+                rects[swap_num] = std::get<1>(new_rects);
+            }
 
             std::cout << "After swapping the pos is (" << rects[rect_num].x1 << ", " << rects[rect_num].y1 << ")\n";
             std::cout << "And for the swapped rect (" << rects[swap_num].x1 << ", " << rects[swap_num].y1 << ")\n";
