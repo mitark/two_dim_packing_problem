@@ -1,10 +1,46 @@
 #include <iostream>
+#include <iomanip>
 #include <random>
 #include "Rectangles.h"
 
 int main() {
-    std::mt19937_64 generator;
-    std::cout << "Hello World\n";
+    std::cout << std::setprecision(10);
+
+    std::random_device rd;
+    std::mt19937_64 generator(rd());
+    std::uniform_real_distribution<double> dist_size(0., 2.);
+    std::uniform_real_distribution<double> dist_pos(0., 18.);
+
+    std::vector<Rectangle> rects;
+
+    while (rects.size() < 10) {
+        // Generate the size and position of the rectangle by random
+        auto x = dist_pos(generator);
+        auto y = dist_pos(generator);
+        auto width = dist_size(generator);
+        auto height = dist_size(generator);
+
+        Rectangle rect = Rectangle(x, y, width, height);
+
+        bool overlaps_with_others = false;
+        for (auto item : rects) {
+            if (rectangles_overlap(rect, item)) overlaps_with_others = true;
+        }
+
+        // Only add this rect to the vector of rectangles if it does not overlap with others in the vector
+        if (!overlaps_with_others) {
+            rects.push_back(rect);
+        }
+        
+    }
+    
+    // Print footprint
+
+    std::cout << "Footprint of the rects vector: " << footprint(rects) << "\n";
+
+    for (auto rec : rects) {
+        rec.show();
+    }
 
     // Making a few rectangles
     Rectangle rec1 = Rectangle(1.0, 1.0, 2.0, 1.0);
