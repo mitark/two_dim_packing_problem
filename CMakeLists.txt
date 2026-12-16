@@ -10,6 +10,7 @@ add_library(ProjectLibrary)
 target_sources(ProjectLibrary
   PRIVATE
     src/Rectangles.cpp
+    src/Helperfunctions.cpp
   
   PUBLIC
     FILE_SET HEADERS
@@ -17,6 +18,7 @@ target_sources(ProjectLibrary
       src
     FILES
       src/Rectangles.h
+      src/Helperfunctions.h
   )
 
 target_link_libraries(run_sim.exe
