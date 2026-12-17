@@ -38,7 +38,7 @@ bool two_rectangles_overlap(Rectangle rec1, Rectangle rec2){
     }
 
     // y coordinates overlap
-    if (rec2.y1 <= rec1.y2 && rec1.x1 <= rec2.y2){
+    if (rec2.y1 <= rec1.y2 && rec1.y1 <= rec2.y2){
         y_overlap = true;
     }
 
