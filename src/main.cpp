@@ -13,20 +13,20 @@ int main() {
     std::random_device rd;
     std::mt19937_64 generator(rd());
 
-    int rect_vec_length = 10;
+    int amount_of_rects = 10;
     double rect_max_size = 7.;
     double c_min = 0.0001;
-    double c = get_valid_input("c", std::pair(0., std::numeric_limits<double>::infinity()));
-    double alpha = get_valid_input("alpha", std::pair(0.,1.));
+    double c = prompt_valid_input("c", std::pair(0., std::numeric_limits<double>::infinity()));
+    double alpha = prompt_valid_input("alpha", std::pair(0.,1.));
 
     std::vector<double> fps;
 
-    std::vector<Rectangle> rects = generate_rect_collection(rect_vec_length, rect_max_size);
+    std::vector<Rectangle> rects = generate_rect_collection(amount_of_rects, rect_max_size);
 
     write_rects_to_file("../run/init_config.dat", rects);
     
     std::uniform_int_distribution<int> choose_operation_dist(1, 3);
-    std::uniform_int_distribution<int> choose_rect_dist(0, rect_vec_length - 1); // Get random index in the range of rects vector
+    std::uniform_int_distribution<int> choose_rect_dist(0, amount_of_rects - 1); // Get random index in the range of rects vector
 
     int n_calculations = 1000;
 

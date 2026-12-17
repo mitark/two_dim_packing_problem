@@ -225,7 +225,7 @@ void write_footprints_to_file(std::string fname, std::vector<double> footprints)
     myFile.close(); 
 }
 
-double get_valid_input(std::string param_name, std::pair<double, double> interval){
+double prompt_valid_input(std::string param_name, std::pair<double, double> interval){
     std::string input;
     double param_val;
     bool valid_val = false;
