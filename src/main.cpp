@@ -1,4 +1,6 @@
 #include <iomanip>
+#include <chrono>
+#include <format>
 #include <string>
 #include <cmath>
 #include "Rectangles.h"
@@ -10,9 +12,11 @@ int main() {
     std::random_device rd;
     std::mt19937_64 generator(rd());
 
-    int rect_vec_length = 20;
-    double rect_max_size = 1.;
-    double c = 1;
+    int rect_vec_length = 10; // amount of rects, give from command line?
+    double rect_max_size = 7.;
+    double c = 80; // give from command line
+    double alpha = 0.95;
+    double c_min = 0.0001;
 
     std::vector<double> fps;
 
@@ -23,19 +27,20 @@ int main() {
     std::uniform_int_distribution<int> choose_operation_dist(1, 3);
     std::uniform_int_distribution<int> choose_rect_dist(0, rect_vec_length - 1); // Get random index in the range of rects vector
 
-    int n_calculations = 30;
+    int n_calculations = 1000;
 
     double init_fp = footprint(rects);
     std::cout << "Before operations the footprint is " << init_fp << "\n\n";
 
-    for (int i = 1; i <= n_calculations; i++) {
+    while (c >= c_min) {
+        for (int i = 1; i <= n_calculations; i++) {
         int operation_num = choose_operation_dist(generator);
         std::vector<Rectangle> new_rects; // Create a vector that will change with operation, this is compared to original rects
         std::string operation;
 
         if (operation_num == 1) {
-            new_rects = apply_move(rects);
             operation = "move";
+            new_rects = apply_move(rects);
         } else if (operation_num == 2) {
             operation = "rotate";
             new_rects = apply_rotate(rects);
@@ -46,16 +51,24 @@ int main() {
 
         rects = compare_with_xi(new_rects, rects, c); // apply the xi condition and return either modified or original rect to the rects vector
 
-        std::cout << "Footprint at operation " << i << ": " << footprint(rects) << "\n";
+        //std::cout << "Footprint at operation " << i << " (" << operation << "):" << footprint(rects) << "\n";
 
         fps.push_back(footprint(rects));
+
+        // Saving intermediate results, for debugging
+        //std::string c_round = std::to_string(c);
+        //std::string filename = "../run/mid_config_" + c_round + ".dat";
+        //write_rects_to_file(filename, rects);
+        }
+
+        c = alpha * c;
     }
 
     write_rects_to_file("../run/final_config.dat", rects);
     write_footprints_to_file("../run/footprints.dat", fps);
-    /*
+
     double final_fp = footprint(rects);
     std::cout << "Footprint after iterations " << final_fp << "\n";
-    */
+    
     return 0;
 }
