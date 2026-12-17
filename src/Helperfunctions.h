@@ -34,4 +34,6 @@ void write_rects_to_file(std::string fname, std::vector<Rectangle> rectangles);
 
 void write_footprints_to_file(std::string fname, std::vector<double> footprints);
 
+double get_valid_input(std::string param_name, std::pair<double, double> interval);
+
 #endif

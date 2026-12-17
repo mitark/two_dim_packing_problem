@@ -1,4 +1,5 @@
 #include "Helperfunctions.h"
+
 // Defining function calculating the footprint of the rectangles
 double footprint(std::vector<Rectangle> rectangles){
     // If the list is empty, the returned area is 0
@@ -29,6 +30,7 @@ double footprint(std::vector<Rectangle> rectangles){
     }
     return (max_x - min_x)*(max_y - min_y);
 }
+
 bool two_rectangles_overlap(Rectangle rec1, Rectangle rec2){
     bool x_overlap = false, y_overlap = false;
 
@@ -221,4 +223,30 @@ void write_footprints_to_file(std::string fname, std::vector<double> footprints)
     }
 
     myFile.close(); 
+}
+
+double get_valid_input(std::string param_name, std::pair<double, double> interval){
+    std::string input;
+    double param_val;
+    bool valid_val = false;
+
+    auto [lower_limit, upper_limit] = interval;
+
+    while (!valid_val){
+        std::cout << "Give an initial value for parameter " << param_name << ": " ;
+        std::cin >> input;
+
+        try {
+            param_val = std::stod(input);
+            if (param_val > lower_limit && param_val < upper_limit){
+                valid_val=true;
+            }
+            else throw std::invalid_argument("");
+
+        } catch (std::invalid_argument& e) {
+            std::cout << "Invalid argument, " << param_name << " must be a number between " << lower_limit << " and " << upper_limit << std::endl;
+        }   
+    }
+
+    return param_val;
 }

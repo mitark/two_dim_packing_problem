@@ -2,6 +2,7 @@
 #include <chrono>
 #include <format>
 #include <string>
+#include <limits>
 #include <cmath>
 #include "Rectangles.h"
 #include "Helperfunctions.h"
@@ -12,11 +13,11 @@ int main() {
     std::random_device rd;
     std::mt19937_64 generator(rd());
 
-    int rect_vec_length = 10; // amount of rects, give from command line?
+    int rect_vec_length = 10;
     double rect_max_size = 7.;
-    double c = 80; // give from command line
-    double alpha = 0.95;
     double c_min = 0.0001;
+    double c = get_valid_input("c", std::pair(0., std::numeric_limits<double>::infinity()));
+    double alpha = get_valid_input("alpha", std::pair(0.,1.));
 
     std::vector<double> fps;
 
