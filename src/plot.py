@@ -39,7 +39,7 @@ def read_footprints_file(fpath):
 
     return footprints
 
-def plot_rectangles(ax, coordinates, heights, widths, max_x, max_y, title = None):
+def plot_rectangles(ax, coordinates, heights, widths, max_x, max_y, legend_text=None, title = None):
     # Adding all rectangles to the plot
     for i in range(len(coordinates)):
         ax.add_patch(Rectangle(coordinates[i], widths[i], heights[i],
@@ -55,12 +55,15 @@ def plot_rectangles(ax, coordinates, heights, widths, max_x, max_y, title = None
                 edgecolor = 'black',
                 fill=False,
                 lw=1,
-                ls="--"))
+                ls="--",
+                label = legend_text))
 
     # Setting limits, labels etc.  
     ax.set_xlabel("x", fontsize = 12)
     ax.set_ylabel("y", fontsize = 12)
 
+    if legend_text:
+        ax.legend(loc="upper right")
     if title:
         ax.set_title(title)
 
@@ -71,8 +74,8 @@ def set_limits(axes, coords, max_x, max_y):
     min_y = min(coords, key=lambda x: x[1])[1]
 
     recs_xlim = (min_x - 5, max_x + 5)
-    recs_ylim = (min_y - 5, max_y + 5)
-    plt.setp((ax1, ax2), xlim=recs_xlim, ylim=recs_ylim)
+    recs_ylim = (min_y - 5, max_y + 15)
+    plt.setp((ax1, ax2), xlim=recs_xlim, ylim=recs_ylim, aspect=1)
 
 
 
@@ -96,12 +99,14 @@ rightmost_x = max(init_data[-2], final_data[-2])
 lowest_y = max(init_data[-1], final_data[-1])
 
 fps_data = read_footprints_file(r"../run/footprints.dat")
+init_fp = fps_data[0]
+final_fp = fps_data[-1]
 
 # Plotting rectangle configurations
-fig_rec_configs, (ax1, ax2) = plt.subplots(2,1, layout="tight")
+fig_rec_configs, (ax1, ax2) = plt.subplots(1,2, figsize=(10,7), layout="tight")
 
-plot_rectangles(ax1, *init_data, title = "Initial configuration")
-plot_rectangles(ax2, *final_data, title = "Final configuration")
+plot_rectangles(ax1, *init_data, legend_text=f"Footprint: {init_fp:.2f}", title = "Initial configuration")
+plot_rectangles(ax2, *final_data, legend_text=f"Footprint: {final_fp:.2f}", title = "Final configuration")
 set_limits((ax1, ax2), init_data[0] + final_data[0], rightmost_x, lowest_y)
 
 # Plotting footprint against simulation step

@@ -31,6 +31,8 @@ int main() {
     int n_calculations = 1000;
 
     double init_fp = footprint(rects);
+    fps.push_back(init_fp);
+
     std::cout << "Before operations the footprint is " << init_fp << "\n\n";
 
     while (c >= c_min) {
