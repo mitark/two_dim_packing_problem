@@ -45,7 +45,7 @@ def plot_rectangles(ax, coordinates, heights, widths, max_x, max_y, title = None
         ax.add_patch(Rectangle(coordinates[i], widths[i], heights[i],
                 edgecolor = 'black',
                 fill=True,
-                lw=1))
+                lw = 0.5,))
 
     # Plotting dashed line to view footprint
     min_x = min([c[0] for c in coordinates])
@@ -107,6 +107,6 @@ set_limits((ax1, ax2), init_data[0] + final_data[0], rightmost_x, lowest_y)
 # Plotting footprint against simulation step
 fig_fps = plot_footprints(fps_data)
 
-fig_rec_configs.savefig(r"../run/rectangle_configs.png")
-fig_fps.savefig(r"../run/footprints.png")
+fig_rec_configs.savefig(r"../run/rectangle_configs.svg")
+fig_fps.savefig(r"../run/footprints.svg")
 
