@@ -39,14 +39,12 @@ def read_footprints_file(fpath):
 
     return footprints
 
-def plot_rectangles(coordinates, heights, widths, max_x, max_y, title = None):
-    fig, ax = plt.subplots()
-
+def plot_rectangles(ax, coordinates, heights, widths, max_x, max_y, title = None):
     # Adding all rectangles to the plot
     for i in range(len(coordinates)):
         ax.add_patch(Rectangle(coordinates[i], widths[i], heights[i],
                 edgecolor = 'black',
-                fill=False,
+                fill=True,
                 lw=1))
 
     # Plotting dashed line to view footprint
@@ -60,15 +58,23 @@ def plot_rectangles(coordinates, heights, widths, max_x, max_y, title = None):
                 ls="--"))
 
     # Setting limits, labels etc.  
-    ax.set_xlim(min_x - 3, max_x + 3)
-    ax.set_ylim(min_y - 3, max_y + 3)
-    ax.set_xlabel("x")
-    ax.set_ylabel("y")
+    ax.set_xlabel("x", fontsize = 12)
+    ax.set_ylabel("y", fontsize = 12)
 
     if title:
         ax.set_title(title)
 
-    return fig
+    return ax
+
+def set_limits(axes, coords, max_x, max_y):
+    min_x = min(coords, key=lambda x: x[0])[0]
+    min_y = min(coords, key=lambda x: x[1])[1]
+
+    recs_xlim = (min_x - 5, max_x + 5)
+    recs_ylim = (min_y - 5, max_y + 5)
+    plt.setp((ax1, ax2), xlim=recs_xlim, ylim=recs_ylim)
+
+
 
 def plot_footprints(footprints):
     fig, ax = plt.subplots()
@@ -81,14 +87,26 @@ def plot_footprints(footprints):
 
     return fig
 
+
+# Reading data
 init_data = read_rects_file(r"../run/init_config.dat")
 final_data = read_rects_file(r"../run/final_config.dat")
+
+rightmost_x = max(init_data[-2], final_data[-2])
+lowest_y = max(init_data[-1], final_data[-1])
+
 fps_data = read_footprints_file(r"../run/footprints.dat")
 
-fig_init = plot_rectangles(*init_data, title = "Initial configuration")
-fig_final= plot_rectangles(*final_data, title = "Final configuration")
+# Plotting rectangle configurations
+fig_rec_configs, (ax1, ax2) = plt.subplots(2,1, layout="tight")
+
+plot_rectangles(ax1, *init_data, title = "Initial configuration")
+plot_rectangles(ax2, *final_data, title = "Final configuration")
+set_limits((ax1, ax2), init_data[0] + final_data[0], rightmost_x, lowest_y)
+
+# Plotting footprint against simulation step
 fig_fps = plot_footprints(fps_data)
 
-fig_init.savefig(r"../run/init_config.png")
-fig_final.savefig(r"../run/final_config.png")
+fig_rec_configs.savefig(r"../run/rectangle_configs.png")
 fig_fps.savefig(r"../run/footprints.png")
+
