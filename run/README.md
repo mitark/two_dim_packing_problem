@@ -24,6 +24,7 @@ Run that with:
 Finally, plot the results of the simulation by running the Python script:
 
 ```bash
+cd ../src
 # Activate a venv if needed
 python plot.py
 # or

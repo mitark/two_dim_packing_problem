@@ -175,12 +175,12 @@ std::pair<Rectangle,int> choose_random_rect(std::vector<Rectangle> rectangles) {
     return std::pair{chosen_rect, rect_index};
 }
 
-std::vector<Rectangle> generate_rect_collection(int vec_length, double size) {
+std::vector<Rectangle> generate_rect_collection(int vec_length, double min_size, double max_size) {
     std::random_device rd;
     std::mt19937_64 generator(rd());
     
-    std::uniform_real_distribution<double> dist_size(0.5, size); // try not to make too small rectangles to the initial config
-    std::uniform_real_distribution<double> dist_pos(0., size * (vec_length - 1));
+    std::uniform_real_distribution<double> dist_size(min_size, max_size); // try not to make too small rectangles to the initial config
+    std::uniform_real_distribution<double> dist_pos(0., max_size * (vec_length - 1));
 
     std::vector<Rectangle> rects;
     while (rects.size() < vec_length) {

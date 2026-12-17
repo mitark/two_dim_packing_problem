@@ -28,7 +28,7 @@ std::vector<Rectangle> compare_with_xi(std::vector<Rectangle> new_rects, std::ve
 
 std::pair<Rectangle, int> choose_random_rect(std::vector<Rectangle> rectangles);
 
-std::vector<Rectangle> generate_rect_collection(int vec_length, double size);
+std::vector<Rectangle> generate_rect_collection(int vec_length, double min_size, double max_size);
 
 void write_rects_to_file(std::string fname, std::vector<Rectangle> rectangles);
 
