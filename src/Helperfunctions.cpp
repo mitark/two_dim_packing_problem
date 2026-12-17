@@ -206,11 +206,20 @@ std::vector<Rectangle> generate_rect_collection(int vec_length, double size) {
 }
 
 void write_rects_to_file(std::string fname, std::vector<Rectangle> rectangles){
-    // Declaring and creating the filestream for the data
     std::ofstream myFile(fname); 
 
     for (Rectangle item : rectangles) {
         myFile << item.x1 << "," << item.y1 << "," << item.width << "," << item.height << "\n";
+    }
+
+    myFile.close(); 
+}
+
+void write_footprints_to_file(std::string fname, std::vector<double> footprints){
+    std::ofstream myFile(fname); 
+
+    for (double fp : footprints) {
+        myFile << fp << "\n";
     }
 
     myFile.close(); 

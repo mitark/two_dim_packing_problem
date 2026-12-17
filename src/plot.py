@@ -30,7 +30,16 @@ def read_rects_file(fpath):
 
     return coordinates, heights, widths, max_x, max_y
 
-def plot_rectangles(coordinates, heights, widths, max_x, max_y):
+def read_footprints_file(fpath):
+    footprints = []
+
+    with open(fpath) as file:
+        for line in file:
+            footprints.append(float(line))
+
+    return footprints
+
+def plot_rectangles(coordinates, heights, widths, max_x, max_y, title = None):
     fig, ax = plt.subplots()
 
     # Adding all rectangles to the plot
@@ -50,18 +59,36 @@ def plot_rectangles(coordinates, heights, widths, max_x, max_y):
                 lw=1,
                 ls="--"))
 
-    # Setting limits    
+    # Setting limits, labels etc.  
     ax.set_xlim(min_x - 3, max_x + 3)
     ax.set_ylim(min_y - 3, max_y + 3)
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+
+    if title:
+        ax.set_title(title)
 
     return fig
 
+def plot_footprints(footprints):
+    fig, ax = plt.subplots()
+    sim_steps = range(1, len(footprints) + 1)
 
-init_data = read_rects_file(r"../build/init_config.dat")
-final_data = read_rects_file(r"../build/final_config.dat")
+    ax.plot(sim_steps, footprints)
+    ax.set_xlim(1, len(footprints))
+    ax.set_xlabel("Simulation step")
+    ax.set_ylabel("Footprint")
 
-fig_init = plot_rectangles(*init_data)
-fig_final = plot_rectangles(*final_data)
+    return fig
 
+init_data = read_rects_file(r"../run/init_config.dat")
+final_data = read_rects_file(r"../run/final_config.dat")
+fps_data = read_footprints_file(r"../run/footprints.dat")
 
-plt.show()
+fig_init = plot_rectangles(*init_data, title = "Initial configuration")
+fig_final= plot_rectangles(*final_data, title = "Final configuration")
+fig_fps = plot_footprints(fps_data)
+
+fig_init.savefig(r"../run/init_config.png")
+fig_final.savefig(r"../run/final_config.png")
+fig_fps.savefig(r"../run/footprints.png")
