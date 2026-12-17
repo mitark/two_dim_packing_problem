@@ -75,9 +75,7 @@ std::vector<Rectangle> apply_rotate(std::vector<Rectangle> rectangles) {
     std::vector<Rectangle> edited_rects = rectangles;
     edited_rects[rect_num] = rotated_rect;
     
-    if (!overlaps_with_others(rectangles, rect_num, rotated_rect)) {
-        return edited_rects;
-    }
+    if (!overlaps_with_others(rectangles, rect_num, rotated_rect)) return edited_rects;
     else return rectangles;
 }
 
@@ -87,7 +85,7 @@ Rectangle move(Rectangle rec){
 
     std::random_device rd;  // a seed source for the random number engine
     std::mt19937 gen(rd()); // mersenne_twister_engine seeded with rd()
-    std::uniform_real_distribution<> dis(-1.0, 1.0); 
+    std::uniform_real_distribution<> dis(-5.0, 5.0); 
 
     double deltax = dis(gen);
     double deltay = dis(gen);
@@ -145,7 +143,7 @@ std::vector<Rectangle> apply_swap(std::vector<Rectangle> rectangles) {
     edited_rects[rect_num] = r1;
     edited_rects[other_num] = r2;
 
-    if (!(overlaps_with_others(rectangles, rect_num, r1) && overlaps_with_others(rectangles, other_num, r2))) {
+    if (!(overlaps_with_others(rectangles, rect_num, r1) || overlaps_with_others(rectangles, other_num, r2))) {
         return edited_rects;
     }
     else return rectangles;
@@ -179,7 +177,7 @@ std::vector<Rectangle> generate_rect_collection(int vec_length, double size) {
     std::random_device rd;
     std::mt19937_64 generator(rd());
     
-    std::uniform_real_distribution<double> dist_size(0., size);
+    std::uniform_real_distribution<double> dist_size(0.2, size); // try not to make too small rectangles to the initial config
     std::uniform_real_distribution<double> dist_pos(0., size * (vec_length + 2)); // Initial configuration of rectangles a little more open than needed
 
     std::vector<Rectangle> rects;
