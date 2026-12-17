@@ -15,6 +15,8 @@ int main() {
     double c = 1;
 
     std::vector<Rectangle> rects = generate_rect_collection(rect_vec_length, rect_max_size);
+
+    write_rects_to_file("init_config.dat", rects);
     
     std::uniform_int_distribution<int> choose_operation_dist(1, 3);
     std::uniform_int_distribution<int> choose_rect_dist(0, rect_vec_length - 1); // Get random index in the range of rects vector
@@ -44,6 +46,7 @@ int main() {
 
         std::cout << "Footprint at operation " << i << ": " << footprint(rects) << "\n";
 
+        write_rects_to_file("final_config.dat", rects);
     }
 
     /*
