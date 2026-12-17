@@ -177,8 +177,8 @@ std::vector<Rectangle> generate_rect_collection(int vec_length, double size) {
     std::random_device rd;
     std::mt19937_64 generator(rd());
     
-    std::uniform_real_distribution<double> dist_size(0.2, size); // try not to make too small rectangles to the initial config
-    std::uniform_real_distribution<double> dist_pos(0., size * (vec_length + 2)); // Initial configuration of rectangles a little more open than needed
+    std::uniform_real_distribution<double> dist_size(0.5, size); // try not to make too small rectangles to the initial config
+    std::uniform_real_distribution<double> dist_pos(0., size * (vec_length - 1));
 
     std::vector<Rectangle> rects;
     while (rects.size() < vec_length) {
