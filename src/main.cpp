@@ -9,14 +9,16 @@ int main() {
     std::cout << std::setprecision(10);
 
     // Initializing variables
-    int amount_of_rects = 100;
     double rect_min_size = 1.;
     double rect_max_size = 10.;
-    double c_min = 0.0001;
     int n_calculations = 10000;
-    double c = prompt_valid_input("c", std::pair(0., std::numeric_limits<double>::infinity()));
-    double alpha = prompt_valid_input("alpha", std::pair(0.,1.));
     std::vector<double> fps; // For footprints
+
+    // Prompting params from the user
+    int amount_of_rects = prompt_valid_input("amount of rectangles", std::pair(5,500));
+    double c = prompt_valid_input("c", std::pair(0., std::numeric_limits<double>::infinity()));
+    double c_min = prompt_valid_input("c_min", std::pair(0., c));
+    double alpha = prompt_valid_input("alpha", std::pair(0.,1.));
 
     // Creating initial config of rectangles
     std::vector<Rectangle> rects = generate_rect_collection(amount_of_rects, rect_min_size, rect_max_size);
