@@ -24,8 +24,8 @@ Run that with:
 The executable will prompt the user for the parameters. For example:
 ```bash
 Give a value for parameter amount of rectangles: 100
-Give a value for parameter c: 400
-Give a value for parameter c_min: 1
+Give a value for parameter c: 100
+Give a value for parameter c_min: 0.001
 Give a value for parameter alpha: 0.99
 ```
 
