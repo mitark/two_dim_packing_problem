@@ -189,7 +189,7 @@ std::vector<Rectangle> generate_rect_collection(int vec_length, double min_size,
     std::mt19937_64 generator(rd());
     
     std::uniform_real_distribution<double> dist_size(min_size, max_size);
-    std::uniform_real_distribution<double> dist_pos(0., max_size * (vec_length - 1));
+    std::uniform_real_distribution<double> dist_pos(0., max_size * (std::sqrt(vec_length)));
 
     std::vector<Rectangle> rects;
     while (rects.size() < vec_length) {

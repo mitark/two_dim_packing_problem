@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <random>
+#include <cmath>
 #include <fstream> 
 #include "Rectangles.h"
 
