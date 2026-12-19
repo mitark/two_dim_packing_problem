@@ -45,7 +45,7 @@ def plot_rectangles(ax, coordinates, heights, widths, max_x, max_y, legend_text=
         ax.add_patch(Rectangle(coordinates[i], widths[i], heights[i],
                 edgecolor = 'black',
                 fill=True,
-                lw = 0.5,))
+                lw = -0.5,))
 
     # Plotting dashed line to view footprint
     min_x = min([c[0] for c in coordinates])
@@ -84,6 +84,7 @@ def plot_footprints(footprints):
     sim_steps = range(1, len(footprints) + 1)
 
     ax.plot(sim_steps, footprints)
+    ax.set_yscale("log")
     ax.set_xlim(1, len(footprints))
     ax.set_xlabel("Simulation step", fontsize=12)
     ax.set_ylabel("Footprint", fontsize=12)
