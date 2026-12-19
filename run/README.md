@@ -21,6 +21,14 @@ Run that with:
 ./run_sim.exe
 ```
 
+The executable will prompt the user for the parameters. For example:
+```bash
+Give a value for parameter amount of rectangles: 100
+Give a value for parameter c: 400
+Give a value for parameter c_min: 1
+Give a value for parameter alpha: 0.99
+```
+
 Finally, plot the results of the simulation by running the Python script:
 
 ```bash
