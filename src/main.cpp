@@ -38,21 +38,21 @@ int main() {
     // Running SA algorithm
     while (c >= c_min) {
         for (int i = 1; i <= n_calculations; i++) {
-        int operation_num = choose_operation_dist(generator);
-        std::vector<Rectangle> new_rects; // Create a vector that will change with operation, this is compared to original rects
-        std::string operation;
+            int operation_num = choose_operation_dist(generator);
+            std::vector<Rectangle> new_rects; // Create a vector that will change with operation, this is compared to original rects
+            std::string operation;
 
-        if (operation_num == 1) {
-            new_rects = apply_move(rects);
-        } else if (operation_num == 2) {
-            new_rects = apply_rotate(rects);
-        } else {
-            new_rects = apply_swap(rects);
-        }
+            if (operation_num == 1) {
+                new_rects = apply_move(rects);
+            } else if (operation_num == 2) {
+                new_rects = apply_rotate(rects);
+            } else {
+                new_rects = apply_swap(rects);
+            }
 
-        rects = compare_with_xi(new_rects, rects, c); // apply the xi condition and return either modified or original rect to the rects vector
+            rects = compare_with_xi(new_rects, rects, c); // apply the xi condition and return either modified or original rect to the rects vector
 
-        fps.push_back(footprint(rects));
+            fps.push_back(footprint(rects));
         }
 
         c = alpha * c;
